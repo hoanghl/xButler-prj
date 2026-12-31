@@ -14,6 +14,11 @@ export type Result<T> =
   | { ok: true; value: T }
   | { ok: false; error: { code: ErrorCode; message: string } };
 
+export const SETTINGS_UNREADABLE = {
+  ok: false,
+  error: { code: 'IO_ERROR', message: 'Could not read your settings.' },
+} as const satisfies Result<never>;
+
 export interface XButlerApi {
   projects: {
     list(): Promise<Result<Project[]>>;

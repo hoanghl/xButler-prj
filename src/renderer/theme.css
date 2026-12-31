@@ -1,4 +1,4 @@
-/* The only file that may hold color values. Both sets are the prototype's. */
+/* The renderer's only file with color values. Both sets are the prototype's. */
 :root {
   color-scheme: dark;
   --bg: #0e1116;
