@@ -1,0 +1,16 @@
+appId: com.xbutler.desktop
+productName: xButler
+directories:
+  output: dist
+files:
+  - out/**
+  - package.json
+asarUnpack:
+  - node_modules/node-pty/**
+mac:
+  target:
+    - target: dir
+      arch:
+        - arm64
+  identity: "-"
+  hardenedRuntime: false
