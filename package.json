@@ -5,13 +5,21 @@
   "license": "Apache-2.0",
   "main": "./out/main/index.js",
   "scripts": {
-    "postinstall": "install-electron",
+    "postinstall": "install-electron && electron-builder install-app-deps",
     "dev": "env -u ELECTRON_RUN_AS_NODE electron-vite dev",
     "build": "electron-vite build",
+    "dist": "electron-vite build && electron-builder",
     "test": "bun test",
     "typecheck": "tsc -p tsconfig.node.json && tsc -p tsconfig.web.json && tsc -p tsconfig.test.json"
   },
+  "dependencies": {
+    "node-pty": "1.1.0"
+  },
+  "trustedDependencies": [
+    "node-pty"
+  ],
   "devDependencies": {
+    "electron-builder": "26.18.0",
     "@types/bun": "1.5.0",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
