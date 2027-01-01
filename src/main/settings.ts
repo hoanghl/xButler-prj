@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { type Result, type Theme, THEMES } from '../shared/bridge';
+import { type Result, SETTINGS_UNREADABLE, type Theme, THEMES } from '../shared/bridge';
 
 const SETTINGS_FILE = 'settings.json';
 const DEFAULT_THEME: Theme = 'dark';
@@ -28,6 +28,6 @@ export async function getTheme(findSettingsDirectory: () => string): Promise<Res
     return { ok: true, value: await readTheme(findSettingsDirectory()) };
   } catch (error) {
     console.error('settings.getTheme failed:', error);
-    return { ok: false, error: { code: 'IO_ERROR', message: 'Could not read your settings.' } };
+    return SETTINGS_UNREADABLE;
   }
 }

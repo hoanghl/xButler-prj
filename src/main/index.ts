@@ -1,6 +1,6 @@
 import { join } from 'node:path';
 import { app, BrowserWindow } from 'electron';
-import { APP_NAME } from '../shared/app';
+import { APP_NAME, WINDOW_BACKGROUND } from '../shared/app';
 import { CHANNELS } from '../shared/bridge';
 import { BUILT_APP_URL } from './app-files';
 import { registerAppScheme, serveAppFiles } from './app-protocol';
@@ -28,6 +28,7 @@ function createWindow(appUrl: URL): void {
   const window = new BrowserWindow({
     ...INITIAL_WINDOW_SIZE,
     title: APP_NAME,
+    backgroundColor: WINDOW_BACKGROUND,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       contextIsolation: true,
