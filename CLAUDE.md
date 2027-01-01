@@ -92,3 +92,13 @@ interface XButlerApi {
 - Dark is the default, also when the settings file is missing or unreadable.
 - Components use the color variables only. Copy both sets of values from `.xb` in the prototype.
 - Load the theme before the first screen shows, so the wrong theme never flashes.
+
+## 7. Packaging
+
+Verified on 2027-01-01 on macOS arm64 with Bun 1.5.0, Electron 45.8.3, electron-builder 26.18.0 and `node-pty` 1.1.0.
+
+- Package manager kept: Bun; the pnpm fallback is not needed.
+- `bun run dist` builds `dist/mac-arm64/xButler.app`, ad-hoc signed with hardened runtime off.
+- The packaged app opens from Finder; a throwaway `node-pty` terminal ran one command there and showed its output.
+- `postinstall` runs `electron-builder install-app-deps`, so `node-pty` is rebuilt for Electron on every install.
+- `electron-winstaller`'s install script stays blocked; it is a Windows tool.
